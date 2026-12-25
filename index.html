@@ -150,6 +150,9 @@ h1,h2,h3,h4{text-wrap:balance}
 .svc h4{margin:0;font-family:var(--serif);font-weight:500;line-height:1.15}
 .svc.c h4{font-size:28px}
 .svc.p h4{font-size:40px;line-height:1.05;letter-spacing:.06em;text-transform:uppercase}
+#grid-p{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media(min-width:900px){#grid-p{grid-template-columns:repeat(2,1fr)}}
+#grid-p .svc h4{font-size:clamp(26px,6.5vw,34px);overflow-wrap:anywhere}
 .fmt{font-size:13px;letter-spacing:.04em;color:var(--muted)}
 .svc.p .fmt{color:#5a4520}
 .svc .desc{margin:0;font-size:15px;color:var(--ink-soft)}
@@ -164,6 +167,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .price b{font-family:var(--serif);font-size:36px;font-weight:500;color:var(--champagne)}
 .svc.p .price b{font-size:46px;color:var(--navy-ink)}
 .price s{font-size:15px;color:var(--muted-2)}
+.price b.ask{font-size:24px!important}
 .svc .btn{width:100%}
 .svc.c .in{background:transparent;border-color:var(--gold-line);color:var(--champagne)}
 .svc.p .add{background:linear-gradient(160deg,#1a3887,var(--card-blue));color:var(--champagne)}
@@ -445,7 +449,7 @@ html{background:var(--paper)}
         <div class="stats">
           <div><b>150+</b><span>сестёр прошли мои программы</span></div>
           <div><b>2,5 года</b><span>помогаю худеть без откатов</span></div>
-          <div><b>4 недели</b><span>длится основная программа</span></div>
+          <div><b>5–8 недель</b><span>длится основная программа</span></div>
         </div>
       </div>
     </div>
@@ -515,7 +519,7 @@ html{background:var(--paper)}
       <ol class="steps">
         <li><span class="n">01</span><i aria-hidden="true"></i><h3>Знакомство в Telegram</h3><p>Напишите мне «КОД СТРОЙНОСТИ». Разберёмся, почему именно у вас не получается похудеть, и выберем подходящий формат.</p></li>
         <li><span class="n">02</span><i aria-hidden="true"></i><h3>Личный разбор</h3><p>Смотрим глубже: эмоциональный голод, привычки, режим, ЖКТ. Вы получаете рекомендации, которые можно применять сразу.</p></li>
-        <li><span class="n">03</span><i aria-hidden="true"></i><h3>Программа «Секреты стройности»</h3><p>4 недели сопровождения: питание без запретов, ежедневная обратная связь и задания, которые меняют отношение к еде.</p></li>
+        <li><span class="n">03</span><i aria-hidden="true"></i><h3>Программа «Секреты стройности»</h3><p>От 5 до 8 недель — самостоятельно, с кураторами, со мной в группе или VIP: питание без запретов и задания, которые меняют отношение к еде.</p></li>
       </ol>
     </div>
   </section>
@@ -553,7 +557,7 @@ html{background:var(--paper)}
       </div>
       <h3 class="group-label">Консультации</h3>
       <div class="svc-grid" id="grid-c"></div>
-      <h3 class="group-label" style="margin-top:20px">Программа «Секреты стройности» · 4–5 недель</h3>
+      <h3 class="group-label" style="margin-top:20px">Программа «Секреты стройности» · 5–8 недель</h3>
       <div class="svc-grid programs" id="grid-p"></div>
       <h3 class="group-label" style="margin-top:20px">5-дневный практикум «Как перестать зависеть от сладкого и другой еды через призму Ислама»</h3>
       <p class="lead" style="max-width:760px;margin-top:-12px">5 эфиров и домашние задания в закрытой группе. Многие девушки уже во время практикума отмечают −1…3 кг, −1…5 см в объёме живота, меньше отёков, вздутия и тяги к сладкому.</p>
@@ -572,7 +576,7 @@ html{background:var(--paper)}
         <details><summary>Можно ли похудеть и не набрать вес обратно?</summary><p>Да. Когда меняется отношение к еде и к себе, вы больше не живёте в режиме ограничений, у вас появляются устойчивые привычки — и не нужно снова и снова проходить одни и те же программы.</p></details>
         <details><summary>Придётся отказаться от сладкого, пиццы и макарон?</summary><p>Нет. В программе нет запретов и подсчёта калорий. Вы учитесь есть так, чтобы не повышать сахар и инсулин, — вкусно и для себя, и для всей семьи.</p></details>
         <details><summary>Нужны ли спортзал и 10 000 шагов в день?</summary><p>Нет. Основа работы — питание и пищевое поведение. Многие участницы уменьшают объёмы без тренировок.</p></details>
-        <details><summary>Чем «Группа» отличается от ВИП?</summary><p>«Группа» длится 4 недели, в ней один групповой созвон. ВИП длится 5 недель: к групповому созвону добавляются три личных, на которых я разбираю именно ваши корни лишнего веса и даю чёткие задания по их решению.</p></details>
+        <details><summary>Чем отличаются пакеты программы?</summary><p>«Самостоятельно» (5 недель) — все материалы без обратной связи. «С кураторами» (6 недель) — проверка заданий и обратная связь от кураторов, раз в неделю — от меня. «Со мной в группе» (7 недель) — ежедневная обратная связь от меня и кураторов, моя проверка заданий и бесплатная консультация нутрициолога. VIP (8 недель) — всё из группы со мной плюс 4 созвона-разбора и личные домашние задания.</p></details>
         <details><summary>Подойдёт, если нужно не похудеть, а набрать вес?</summary><p>Да. Работа с пищевым поведением помогает прийти к своей норме — и при лишнем весе, и при недовесе.</p></details>
         <details><summary>Как проходит оплата?</summary><p>Соберите услуги в «Мой путь» и отправьте заявку. Я свяжусь с вами в Telegram, подтвержу время и пришлю ссылку на оплату.</p></details>
       </div>
@@ -640,12 +644,18 @@ html{background:var(--paper)}
     { id:'call', g:'c', tag:'Глубокий разбор', name:'Разбор-созвон', fmt:'1–1,5 часа', price:8000,
       desc:'Личный созвон, на котором разбираем корни именно вашего лишнего веса и переедания.',
       points:['Анализ питания и пищевых привычек','Эмоциональный голод: когда и почему','Чёткие задания по решению ваших проблем'] },
-    { id:'basic', g:'p', tag:'Мягкий старт', name:'Группа', fmt:'4 недели · групповой формат', price:15000,
-      desc:'Мягкая смена образа жизни — без диет, жёстких ограничений и подсчёта калорий. Примерно 500 ₽ в день.',
-      points:['Разбор анализов, анкета и подробный опрос по состоянию здоровья','Рекомендации по питанию и при необходимости — по базовым нутриентам (витамин D, магний и др.)','Ежедневные отчёты и моя личная обратная связь','20 домашних заданий с проверкой','Бережная работа с перееданием и эмоциональным голодом','1 групповой созвон (1–1,5 часа)','Доступ ко всем моим вебинарам'] },
-    { id:'vip', g:'p', tag:'Максимум внимания', name:'ВИП', fmt:'5 недель · личное сопровождение', price:30000,
-      desc:'Всё из групповой программы плюс неделя сопровождения и 3 личных созвона, на которых я разбираю именно ваши причины лишнего веса.',
-      points:['5 недель сопровождения вместо 4','3 личных созвона по 1–1,5 часа: ваши корни проблемы и чёткие задания по их решению','Разбор анализов, анкета и подробный опрос по состоянию здоровья','Рекомендации по питанию и при необходимости — по базовым нутриентам (витамин D, магний и др.)','Ежедневные отчёты и моя личная обратная связь','20 домашних заданий с проверкой','Бережная работа с перееданием и эмоциональным голодом','1 групповой созвон и доступ ко всем моим вебинарам'] },
+    { id:'solo', g:'p', tag:'В своём темпе', name:'Самостоятельно', fmt:'5 недель · без обратной связи', price:0, ask:true,
+      desc:'Все материалы программы — проходите в своём темпе, без обратной связи.',
+      points:['Доступ ко всем вебинарам и межгрупповым эфирам','Домашние задания и информация о еде','Без обратной связи','После окончания — ещё 2 недели доступа к вебинарам и эфирам','Информация о еде — ещё 2 месяца после окончания','Домашние задания и ваши ответы остаются в группе навсегда'] },
+    { id:'curator', g:'p', tag:'С поддержкой', name:'С кураторами', fmt:'6 недель · проверка кураторов', price:0, ask:true,
+      desc:'Программа с проверкой домашних заданий и поддержкой моих кураторов.',
+      points:['Доступ ко всем вебинарам, межгрупповым эфирам и информации о еде','Домашние задания с проверкой кураторов','Обратная связь от кураторов','Раз в неделю — моя обратная связь','После окончания — ещё 2 недели доступа к вебинарам и эфирам','Информация о еде — ещё 3 месяца после окончания','Домашние задания, ответы и группа остаются навсегда'] },
+    { id:'group', g:'p', tag:'Со мной каждый день', name:'Со мной в группе', fmt:'7 недель · групповое ведение', price:15000,
+      desc:'Групповое ведение со мной и моими кураторами — с ежедневной обратной связью.',
+      points:['Бонус: бесплатная консультация нутрициолога и назначения по ней','Доступ ко всем вебинарам и эфирам','Домашние задания с моей проверкой','Ежедневная обратная связь от меня и кураторов','После окончания — ещё 3 недели доступа к вебинарам и межгрупповым эфирам','Информация о еде — ещё 3 месяца после окончания','Домашние задания и общий чат остаются навсегда'] },
+    { id:'vip', g:'p', tag:'Максимум внимания', name:'VIP', fmt:'8 недель · личное сопровождение', price:30000,
+      desc:'Всё из группового ведения со мной плюс 4 созвона-разбора и личные домашние задания.',
+      points:['Всё, что входит в «Со мной в группе»','4 созвона-разбора','Личные домашние задания — дополнительно к заданиям программы','Доступ к вебинарам и всем эфирам ещё около 3 месяцев, дальше — к новым эфирам, когда они выходят','Информация о еде — ещё 6 месяцев после окончания','Переписка на канале остаётся навсегда'] },
     { id:'pr-solo', g:'r', tag:'Самостоятельный', name:'Самостоятельный', fmt:'5 дней · закрытая группа', price:3900,
       desc:'Все материалы практикума — проходите в своём темпе.',
       points:['5 дней в закрытой группе','5 эфиров','Домашние задания и практические шаги','Доступ ко всем материалам 4 недели','Без обратной связи'] },
@@ -660,6 +670,7 @@ html{background:var(--paper)}
     if (saved && typeof saved === 'object') Object.keys(saved).forEach(function(k){ var q = saved[k] === true ? 1 : parseInt(saved[k],10); if (q > 0) cart[k] = q; });
   } catch(e) {}
   function save(){ try { localStorage.setItem('rena-cart', JSON.stringify(cart)); } catch(e) {} }
+  function pr(s, q){ return s.ask ? 'Цена по запросу' : money(s.price*(q||1)); }
   function money(n){ return n ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' ₽' : 'Бесплатно'; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function byId(id){ for (var i=0;i<SERVICES.length;i++) if (SERVICES[i].id===id) return SERVICES[i]; }
@@ -668,6 +679,7 @@ html{background:var(--paper)}
   function items(){ return SERVICES.filter(function(s){ return qty(s.id) > 0; }); }
   function count(){ return items().reduce(function(a,s){ return a + qty(s.id); },0); }
   function total(){ return items().reduce(function(a,s){ return a + s.price*qty(s.id); },0); }
+  function hasAsk(){ return items().some(function(s){ return s.ask; }); }
   function cartName(s){ return s.g==='p' ? 'Секреты стройности · ' + s.name : s.g==='r' ? 'Практикум · ' + s.name : s.name; }
   var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>';
 
@@ -688,18 +700,18 @@ html{background:var(--paper)}
       '<div style="display:flex;flex-direction:column;gap:4px"><h4>'+esc(s.name)+'</h4>'+(s.fmt?'<span class="fmt">'+esc(s.fmt)+'</span>':'')+'</div>' +
       '<p class="desc">'+esc(s.desc)+'</p>' +
       '<ul>'+s.points.map(function(p){ return '<li>'+CHECK+'<span>'+esc(p)+'</span></li>'; }).join('')+'</ul>' +
-      '<div class="price"><b>'+money(s.price)+'</b>'+(s.old?'<s>'+money(s.old)+'</s>':'')+'</div>' +
+      '<div class="price"><b'+(s.ask?' class="ask"':'')+'>'+pr(s)+'</b>'+(s.old?'<s>'+money(s.old)+'</s>':'')+'</div>' +
       (inCart
         ? '<div class="qty"><span class="in-label">✓ В пути</span>'+stepper(s)+'</div>'
-        : '<button type="button" class="btn add btn-gold" data-add="'+s.id+'">' + (s.price ? 'Добавить в мой путь' : 'Записаться бесплатно') + '</button>') +
+        : '<button type="button" class="btn add btn-gold" data-add="'+s.id+'">' + (s.price || s.ask ? 'Добавить в мой путь' : 'Записаться бесплатно') + '</button>') +
     '</article>';
   }
 
   var TG = 'rena722';
   function tgLink(text){ return 'https://t.me/' + TG + '?text=' + encodeURIComponent(text); }
   function orderText(name){
-    var lines = items().map(function(s){ var q = qty(s.id); return '• ' + cartName(s) + (q>1 ? ' × ' + q : '') + ' — ' + money(s.price*q).replace(/ /g,' '); });
-    return 'Ассаляму алейкум, Рена! Хочу записаться:\n' + lines.join('\n') + '\nИтого: ' + (items().length ? money(total()).replace(/ /g,' ') : '0 ₽') + '\nМеня зовут ' + name + '.';
+    var lines = items().map(function(s){ var q = qty(s.id); return '• ' + cartName(s) + (q>1 ? ' × ' + q : '') + ' — ' + pr(s, q).replace(/ /g,' '); });
+    return 'Ассаляму алейкум, Рена! Хочу записаться:\n' + lines.join('\n') + '\nИтого: ' + (items().length ? money(total()).replace(/ /g,' ') + (hasAsk() ? ' + цена по запросу' : '') : '0 ₽') + '\nМеня зовут ' + name + '.';
   }
 
   function renderPanel(){
@@ -730,10 +742,10 @@ html{background:var(--paper)}
         var q = qty(s.id);
         return '<div class="line"><div><b>'+esc(cartName(s))+'</b>'+(s.fmt || (s.price && q>1) ? '<small>'+esc(s.fmt)+(s.price && q>1 ? (s.fmt?' · ':'')+money(s.price)+' за 1' : '')+'</small>' : '') +
           '<span class="line-meta">'+stepper(s)+'</span></div>' +
-          '<span class="p">'+money(s.price*q)+'</span>' +
+          '<span class="p">'+(s.ask?'по запросу':money(s.price*q))+'</span>' +
           '<button type="button" data-remove="'+s.id+'" aria-label="Убрать: '+esc(s.name)+'">✕</button></div>';
       }).join('') + '</div>' +
-      '<div class="total"><span>Итого</span><b>'+money(total())+'</b></div>' +
+      '<div class="total"><span>Итого</span><b>'+money(total())+(hasAsk()?' + по запросу':'')+'</b></div>' +
       '<form id="order-form" novalidate style="display:flex;flex-direction:column;gap:14px">' +
         '<label class="field" for="f-name">Ваше имя<input id="f-name" name="name" autocomplete="given-name" placeholder="Например, Амина"></label>' +
         '<p class="err" id="f-err" hidden>Напишите, как вас зовут.</p>' +
