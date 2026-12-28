@@ -409,6 +409,10 @@ html{background:var(--paper)}
 .svc.p.feat .in-label{color:var(--champagne)}
 .svc.p.feat .qbox{border-color:var(--champagne)}
 .svc.p.feat .qbox button,.svc.p.feat .qbox output{color:var(--ink)}
+html[data-public] [data-open-cart],html[data-public] .float,html[data-public] .pub-hide{display:none!important}
+html:not([data-public]) .pub-only{display:none!important}
+.pub-note{border:1px solid var(--gold-line);border-radius:14px;padding:26px 28px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.pub-note p{margin:0}
 </style>
 </head>
 <body>
@@ -552,7 +556,8 @@ html{background:var(--paper)}
           <p class="eyebrow">Услуги и цены</p>
           <h2 class="h2">Соберите свой <em>путь</em></h2>
           <span class="rule" aria-hidden="true"></span>
-          <p class="lead">Добавляйте услуги в «Мой путь» и отправьте заявку — я свяжусь с вами, подтвержу время и пришлю ссылку на оплату.</p>
+          <p class="lead pub-hide">Добавляйте услуги в «Мой путь» и отправьте заявку — я свяжусь с вами, подтвержу время и пришлю ссылку на оплату.</p>
+          <p class="lead pub-only">Здесь — что входит в каждую программу и консультацию. Выберите, что вам откликается, и напишите мне в личку название — я пришлю цены и расскажу, как оформить рассрочку.</p>
         </div>
         <button class="btn btn-line" type="button" data-open-cart>Мой путь · <span data-total>0 ₽</span></button>
       </div>
@@ -565,6 +570,11 @@ html{background:var(--paper)}
       <div class="svc-grid programs" id="grid-r"></div>
       <h3 class="group-label" style="margin-top:20px">Интенсивы</h3>
       <div class="svc-grid programs" id="grid-i"></div>
+      <div class="pub-note pub-only">
+        <p class="eyebrow">Заинтересовала программа?</p>
+        <p class="lead">Напишите мне в личку её название — пришлю цены и варианты рассрочки, би изниЛлях.</p>
+        <a class="btn btn-gold" href="https://t.me/rena722" target="_blank" rel="noopener">Написать @rena722</a>
+      </div>
     </div>
   </section>
 
@@ -709,14 +719,16 @@ html{background:var(--paper)}
       '<div style="display:flex;flex-direction:column;gap:4px"><h4>'+esc(s.name)+'</h4>'+(s.fmt?'<span class="fmt">'+esc(s.fmt)+'</span>':'')+'</div>' +
       '<p class="desc">'+esc(s.desc)+'</p>' +
       '<ul>'+s.points.map(function(p){ return '<li>'+CHECK+'<span>'+esc(p)+'</span></li>'; }).join('')+'</ul>' +
+      (PUB ? (s.price||s.ask ? '' : '<div class="price"><b>Бесплатно</b></div>') + '<a class="btn add btn-gold" href="'+tgLink('Ассаляму алейкум, Рена! Меня интересует: '+cartName(s)+'. Пришлите, пожалуйста, цены и варианты рассрочки.')+'" target="_blank" rel="noopener">Узнать цену в личке</a>' :
       '<div class="price"><b'+(s.ask?' class="ask"':'')+'>'+pr(s)+'</b>'+(s.old?'<s>'+money(s.old)+'</s>':'')+'</div>' +
       (inCart
         ? '<div class="qty"><span class="in-label">✓ В пути</span>'+stepper(s)+'</div>'
-        : '<button type="button" class="btn add btn-gold" data-add="'+s.id+'">' + (s.price || s.ask ? 'Добавить в мой путь' : 'Записаться бесплатно') + '</button>') +
+        : '<button type="button" class="btn add btn-gold" data-add="'+s.id+'">' + (s.price || s.ask ? 'Добавить в мой путь' : 'Записаться бесплатно') + '</button>')) +
     '</article>';
   }
 
   var TG = 'rena722';
+  var PUB = document.documentElement.hasAttribute('data-public');
   function tgLink(text){ return 'https://t.me/' + TG + '?text=' + encodeURIComponent(text); }
   function orderText(name){
     var lines = items().map(function(s){ var q = qty(s.id); return '• ' + cartName(s) + (q>1 ? ' × ' + q : '') + ' — ' + pr(s, q).replace(/ /g,' '); });
@@ -785,6 +797,7 @@ html{background:var(--paper)}
     if (t.hasAttribute('data-dec')) { var d=t.getAttribute('data-dec'); setQty(d, qty(d)-1); return; }
     if (t.hasAttribute('data-remove')) { setQty(t.getAttribute('data-remove'), 0); return; }
     if (t.hasAttribute('data-add')) { add(t.getAttribute('data-add')); return; }
+    if (t.hasAttribute('data-add-diag') && PUB) { window.open(tgLink('Ассаляму алейкум, Рена! Хочу записаться на бесплатную диагностику.'),'_blank'); return; }
     if (t.hasAttribute('data-add-diag')) { add('diag'); openCart(); return; }
     if (t.hasAttribute('data-open-cart')) { e.preventDefault(); openCart(); return; }
     if (t.hasAttribute('data-close-cart')) { closeCart(); return; }
