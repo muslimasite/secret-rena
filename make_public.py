@@ -1,4 +1,4 @@
-# Собирает programmy.html (без цен, для закрепа) из index.html. Запуск: python3 make_public.py
+# Собирает programmy/index.html (без цен, для закрепа) из index.html. Запуск: python3 make_public.py
 s = open('index.html', encoding='utf-8').read()
 def r(a, b):
     global s
@@ -13,5 +13,5 @@ r('<details><summary>Как проходит оплата?</summary><p>Собе�
 import re
 s = re.sub(r"price:(\d+)", lambda m: 'price:0' if m.group(1)=='0' else 'price:0, ask:true', s)
 s = re.sub(r"old:\d+,?\s*", '', s)
-open('programmy.html', 'w', encoding='utf-8').write(s)
-print('programmy.html готов')
+import os; os.makedirs('programmy', exist_ok=True); open('programmy/index.html', 'w', encoding='utf-8').write(s)
+print('programmy/index.html готов')
