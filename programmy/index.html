@@ -440,6 +440,9 @@ html:not([data-public]) .pub-only{display:none!important}
 .app-points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .app-points li{border:1px solid rgba(236,211,178,.35);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45}
 .app-points li b{color:#fff}
+.sys-quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.sys-quotes .result{flex:0 0 78%;max-width:340px;scroll-snap-align:start;margin:0}
+@media(min-width:861px){.sys-quotes{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.sys-quotes .result{max-width:none}}
 </style>
 </head>
 <body>
@@ -455,7 +458,7 @@ html:not([data-public]) .pub-only{display:none!important}
       <a href="#app" class="nav-new">Приложение</a>
       <a href="#about">Обо мне</a>
       <a href="#kak">Как работаем</a>
-      <a href="#results">Отзывы</a>
+      <a href="#otzyvy">Отзывы</a>
       <a href="#uslugi">Программы и консультации</a>
       <a href="#faq">Вопросы</a>
       <a href="#contact">Контакты</a>
@@ -520,6 +523,19 @@ html:not([data-public]) .pub-only{display:none!important}
         <li>У одной сестры, баракаЛлах, прошёл сахарный диабет 2 типа — уже 3 года он не возвращается. Всё по милости Аллаха и без диет</li>
       </ul>
       <p class="sys-note">Результаты у каждой свои. Лекарства отменяет только ваш врач — я работаю вместе с вашим лечением, а не вместо него.</p>
+      <div class="head" id="otzyvy" style="margin-top:8px;scroll-margin-top:140px">
+        <p class="eyebrow">Аллахумма барик · успех лишь от Аллаха</p>
+        <h3 class="h2" style="font-size:clamp(26px,5vw,38px)">Результаты <em>сестёр</em></h3>
+      </div>
+      <div class="sys-quotes">
+        <figure class="result"><b>−5 см в талии</b><blockquote>«Было 95 см, сегодня 90. Я в шоке — я даже спортом не занималась».</blockquote><figcaption>Участница практикума</figcaption></figure>
+        <figure class="result"><b>−4 кг</b><blockquote>«Было 64, стало 60. Пришло душевное спокойствие, я по-другому смотрю на еду и больше не ругаю себя за поздний ужин».</blockquote><figcaption>Участница после эфира</figcaption></figure>
+        <figure class="result"><b>−8 см вокруг пупка</b><blockquote>«Поменяла отношение не только к еде, но и к происходящему вокруг. Это была моя последняя попытка похудеть — и тадам!»</blockquote><figcaption>Выпускница программы</figcaption></figure>
+        <figure class="result"><b>−3,7 кг · −6 см</b><blockquote>Май → июль 2026: вес 63,25 → 59,55 кг, живот по пупку 88 → 82 см, талия 78 → 75 см.</blockquote><figcaption>Замеры выпускницы</figcaption></figure>
+        <figure class="result"><b>−11 см по пупку</b><blockquote>Май → июль 2026: живот по пупку 93 → 82 см, грудь 104 → 99 см, вес 74 → 72,5 кг.</blockquote><figcaption>Замеры выпускницы</figcaption></figure>
+        <figure class="result"><b>Нет зацикленности на еде</b><blockquote>«Стала есть меньшими порциями и наедаюсь. Надела платье и пижамные штаны, которые раньше не сходились».</blockquote><figcaption>Участница программы</figcaption></figure>
+      </div>
+      <div><a class="btn btn-blue" href="https://t.me/+5MD4LBDLGsViZDY6" target="_blank" rel="noopener">Все отзывы в Telegram</a></div>
     </div>
   </section>
 
@@ -608,26 +624,6 @@ html:not([data-public]) .pub-only{display:none!important}
         <li><span class="n">02</span><i aria-hidden="true"></i><h3>Личный разбор</h3><p>Смотрим глубже: эмоциональный голод, привычки, режим, ЖКТ. Вы получаете рекомендации, которые можно применять сразу.</p></li>
         <li><span class="n">03</span><i aria-hidden="true"></i><h3>Программа «Секреты стройности»</h3><p>От 5 до 8 недель — самостоятельно, с кураторами, со мной в группе или VIP: питание без запретов и задания, которые меняют отношение к еде.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="band cream" id="results">
-    <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
-      <div class="head">
-        <p class="eyebrow">Аллахумма барик · успех лишь от Аллаха</p>
-        <h2 class="h2">Результаты <em>сестёр</em></h2>
-        <span class="rule" aria-hidden="true" style="background:#b8955c"></span>
-      </div>
-      <div class="results-grid">
-        <figure class="result result-wide"><b>−2…7 кг и −2…9 см в талии</b><blockquote>По опыту участниц уже в первые 3 недели программы — без диет и подсчёта калорий. Результат у каждой свой, би изниЛлях.</blockquote><figcaption>Средний результат участниц программы</figcaption></figure>
-        <figure class="result"><b>−5 см в талии</b><blockquote>«Было 95 см, сегодня 90. Я в шоке — я даже спортом не занималась».</blockquote><figcaption>Участница практикума</figcaption></figure>
-        <figure class="result"><b>−4 кг</b><blockquote>«Было 64, стало 60. Пришло душевное спокойствие, я по-другому смотрю на еду и больше не ругаю себя за поздний ужин».</blockquote><figcaption>Участница после эфира</figcaption></figure>
-        <figure class="result"><b>−8 см вокруг пупка</b><blockquote>«Поменяла отношение не только к еде, но и к происходящему вокруг. Это была моя последняя попытка похудеть — и тадам!»</blockquote><figcaption>Выпускница программы</figcaption></figure>
-        <figure class="result"><b>−3,7 кг · −6 см</b><blockquote>Май → июль 2026: вес 63,25 → 59,55 кг, живот по пупку 88 → 82 см, талия 78 → 75 см.</blockquote><figcaption>Замеры выпускницы</figcaption></figure>
-        <figure class="result"><b>−11 см по пупку</b><blockquote>Май → июль 2026: живот по пупку 93 → 82 см, грудь 104 → 99 см, вес 74 → 72,5 кг.</blockquote><figcaption>Замеры выпускницы</figcaption></figure>
-        <figure class="result"><b>Нет зацикленности на еде</b><blockquote>«Стала есть меньшими порциями и наедаюсь. Надела платье и пижамные штаны, которые раньше не сходились».</blockquote><figcaption>Участница программы</figcaption></figure>
-      </div>
-      <div><a class="btn btn-blue" href="https://t.me/+5MD4LBDLGsViZDY6" target="_blank" rel="noopener">Все отзывы в Telegram</a></div>
     </div>
   </section>
 
